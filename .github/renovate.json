@@ -1,4 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>comet-ml/renovate-config"]
+  "extends": ["github>comet-ml/renovate-config"],
+  "packageRules": [
+    {
+      "description": "The test job stays on ubuntu-22.04: setup-python has no Python 3.8/3.9 builds for newer runners. Drop this rule with 3.8/3.9.",
+      "matchDatasources": ["github-runners"],
+      "matchDepNames": ["ubuntu"],
+      "matchCurrentVersion": "/^22\\.04$/",
+      "enabled": false
+    }
+  ]
 }
